@@ -1,0 +1,11 @@
+POSTGRESQL HA LAB - BEFORE FAILOVER
+Captured: 2026-11-28 16:32:42 +07:00
+
+$ docker compose exec -T pg1 patronictl -c /etc/patroni/patroni.yml list
++ Cluster: pg-mini (7712895806467031072) --+-------------+-----+------------+-----+
+| Member | Host | Role    | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Replica | streaming |  4 |   0/40143B8 |   0 |  0/40143B8 |   0 |
+| pg2    | pg2  | Leader  | running   |  4 |             |     |            |     |
+| pg3    | pg3  | Replica | streaming |  4 |   0/40143B8 |   0 |  0/40143B8 |   0 |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+

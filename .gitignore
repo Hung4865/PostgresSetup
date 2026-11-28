@@ -1,0 +1,4 @@
+.env
+*.log
+docs/evidence/terminal/
+docs/evidence/terminal-*.txt

@@ -1,0 +1,141 @@
+name: pg-mini
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 5m
+    max-file: '2'
+
+x-etcd: &etcd
+  image: quay.io/coreos/etcd:v3.5.17
+  entrypoint: /usr/local/bin/etcd
+  mem_limit: 160m
+  cpus: 0.25
+  restart: 'no'
+  logging: *logging
+  healthcheck:
+    test: [CMD, /usr/local/bin/etcdctl, '--endpoints=http://127.0.0.1:2379', endpoint, health]
+    interval: 10s
+    timeout: 5s
+    retries: 12
+    start_period: 15s
+
+x-etcd-env: &etcd-env
+  ETCD_DATA_DIR: /etcd-data
+  ETCD_LISTEN_CLIENT_URLS: http://0.0.0.0:2379
+  ETCD_LISTEN_PEER_URLS: http://0.0.0.0:2380
+  ETCD_INITIAL_CLUSTER: etcd1=http://etcd1:2380,etcd2=http://etcd2:2380,etcd3=http://etcd3:2380
+  ETCD_INITIAL_CLUSTER_TOKEN: pg-mini-etcd
+  ETCD_INITIAL_CLUSTER_STATE: new
+  ETCD_QUOTA_BACKEND_BYTES: '67108864'
+  ETCD_AUTO_COMPACTION_RETENTION: '1'
+  ETCD_SNAPSHOT_COUNT: '1000'
+  GOMEMLIMIT: 100MiB
+  GOMAXPROCS: '1'
+
+x-pg: &pg
+  image: pg-mini-patroni:17
+  mem_limit: 512m
+  cpus: 0.75
+  shm_size: 64m
+  restart: 'no'
+  logging: *logging
+  depends_on:
+    etcd1: {condition: service_healthy}
+    etcd2: {condition: service_healthy}
+    etcd3: {condition: service_healthy}
+  healthcheck:
+    test: [CMD, python3, -c, 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8008/health", timeout=3)']
+    interval: 10s
+    timeout: 5s
+    retries: 24
+    start_period: 30s
+
+x-pg-env: &pg-env
+  PATRONI_SUPERUSER_USERNAME: postgres
+  PATRONI_SUPERUSER_PASSWORD: ${LAB_DB_PASSWORD:?Run lab.ps1 prepare first}
+  PATRONI_REPLICATION_USERNAME: replicator
+  PATRONI_REPLICATION_PASSWORD: ${LAB_REPLICATION_PASSWORD:?Run lab.ps1 prepare first}
+
+services:
+  etcd1:
+    <<: *etcd
+    environment:
+      <<: *etcd-env
+      ETCD_NAME: etcd1
+      ETCD_ADVERTISE_CLIENT_URLS: http://etcd1:2379
+      ETCD_INITIAL_ADVERTISE_PEER_URLS: http://etcd1:2380
+    volumes: [etcd1-data:/etcd-data]
+  etcd2:
+    <<: *etcd
+    environment:
+      <<: *etcd-env
+      ETCD_NAME: etcd2
+      ETCD_ADVERTISE_CLIENT_URLS: http://etcd2:2379
+      ETCD_INITIAL_ADVERTISE_PEER_URLS: http://etcd2:2380
+    volumes: [etcd2-data:/etcd-data]
+  etcd3:
+    <<: *etcd
+    environment:
+      <<: *etcd-env
+      ETCD_NAME: etcd3
+      ETCD_ADVERTISE_CLIENT_URLS: http://etcd3:2379
+      ETCD_INITIAL_ADVERTISE_PEER_URLS: http://etcd3:2380
+    volumes: [etcd3-data:/etcd-data]
+  pg1:
+    <<: *pg
+    build: .
+    hostname: pg1
+    environment:
+      <<: *pg-env
+      PATRONI_NAME: pg1
+      PATRONI_RESTAPI_CONNECT_ADDRESS: pg1:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: pg1:5432
+    volumes:
+      - pg1-data:/var/lib/postgresql/data
+      - ./patroni.yml:/etc/patroni/patroni.yml:ro
+  pg2:
+    <<: *pg
+    hostname: pg2
+    environment:
+      <<: *pg-env
+      PATRONI_NAME: pg2
+      PATRONI_RESTAPI_CONNECT_ADDRESS: pg2:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: pg2:5432
+    volumes:
+      - pg2-data:/var/lib/postgresql/data
+      - ./patroni.yml:/etc/patroni/patroni.yml:ro
+  pg3:
+    <<: *pg
+    hostname: pg3
+    environment:
+      <<: *pg-env
+      PATRONI_NAME: pg3
+      PATRONI_RESTAPI_CONNECT_ADDRESS: pg3:8008
+      PATRONI_POSTGRESQL_CONNECT_ADDRESS: pg3:5432
+    volumes:
+      - pg3-data:/var/lib/postgresql/data
+      - ./patroni.yml:/etc/patroni/patroni.yml:ro
+  haproxy:
+    image: haproxy:3.0-alpine
+    mem_limit: 64m
+    cpus: 0.25
+    restart: 'no'
+    logging: *logging
+    depends_on:
+      pg1: {condition: service_healthy}
+      pg2: {condition: service_healthy}
+      pg3: {condition: service_healthy}
+    ports:
+      - '127.0.0.1:5000:5432'
+      - '127.0.0.1:5001:5433'
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+
+volumes:
+  etcd1-data:
+  etcd2-data:
+  etcd3-data:
+  pg1-data:
+  pg2-data:
+  pg3-data:

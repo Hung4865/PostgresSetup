@@ -1,0 +1,272 @@
+PS D:\Savis\postgres\lab-mini> .\lab.ps1 test-failover
+NOTICE:  relation "lab_failover_probe" already exists, skipping
+CREATE TABLE
+INSERT 0 1
+Stopping current primary: pg1
+[+] Stopping 0/1
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 0/1mini-pg1-1  Stopping
+[+] Stopping 1/1mini-pg1-1  Stopping
+ ✔ Container pg-mini-pg1-1  Stopped                                                                                                    3.2s
+psql: error: connection to server at "haproxy" (172.26.0.8), port 5432 failed: timeout expired
+PASS: old record survived and a new write succeeded through HAProxy.
++ Cluster: pg-mini (7712895806467031072) --+-------------+-----+------------+-----+
+| Member | Host | Role    | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Replica | stopped   |    |     unknown |     |    unknown |     |
+| pg2    | pg2  | Replica | streaming |  9 |   0/6011668 |   0 |  0/6011668 |   0 |
+| pg3    | pg3  | Leader  | running   |  9 |             |     |            |     |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+Starting former primary again: pg1
+[+] Running 0/3
+ - Container pg-mini-etcd1-1  Waiting                                                                                                  0.1s
+[+] Running 0/3-mini-etcd2-1  Waiting
+ - Container pg-mini-etcd1-1  Waiting                                                                                                  0.2s -etcd3-1  Waiting
+[+] Running 0/3-mini-etcd2-1  Waiting
+ - Container pg-mini-etcd1-1  Waiting                                                                                                  0.3s -etcd3-1  Waiting
+[+] Running 0/3-mini-etcd2-1  Waiting
+ - Container pg-mini-etcd1-1  Waiting                                                                                                  0.4s -etcd3-1  Waiting
+[+] Running 0/3-mini-etcd2-1  Waiting
+ - Container pg-mini-etcd1-1  Waiting                                                                                                  0.5s -etcd3-1  Waiting
+[+] Running 3/4-mini-etcd2-1  Waiting
+ ✔ Container pg-mini-etcd1-1  Healthy                                                                                                  0.5s -etcd3-1  Waiting
+ ✔ Container pg-mini-etcd2-1  Healthy                                                                                   [+] Running 3/40.5s
+ ✔ Container pg-mini-etcd1-1  Healthy                                                                                                  0.5s
+ ✔ Container pg-mini-etcd2-1  Healthy                                                                                   [+] Running 3/40.5s
+ ✔ Container pg-mini-etcd1-1  Healthy                                                                                                  0.5s
+ ✔ Container pg-mini-etcd2-1  Healthy                                                                                   [+] Running 3/40.5s
+ ✔ Container pg-mini-etcd1-1  Healthy                                                                                                  0.5s
+ ✔ Container pg-mini-etcd2-1  Healthy                                                                                   [+] Running 3/40.5s
+ ✔ Container pg-mini-etcd1-1  Healthy                                                                                                  0.5s
+ ✔ Container pg-mini-etcd2-1  Healthy                                                                                   [+] Running 3/40.5s
+ ✔ Container pg-mini-etcd1-1  Healthy                                                                                                  0.5s
+ ✔ Container pg-mini-etcd2-1  Healthy                                                                                   [+] Running 3/40.5s
+ ✔ Container pg-mini-etcd1-1  Healthy                                                                                                  0.5s
+ ✔ Container pg-mini-etcd2-1  Healthy                                                                                   [+] Running 3/40.5s
+ ✔ Container pg-mini-etcd1-1  Healthy                                                                                                  0.5s
+ ✔ Container pg-mini-etcd2-1  Healthy                                                                                   [+] Running 4/40.5s
+ ✔ Container pg-mini-etcd1-1  Healthy                                                                                                  0.5s
+ ✔ Container pg-mini-etcd2-1  Healthy                                                                                                  0.5s
+ ✔ Container pg-mini-etcd3-1  Healthy                                                                                                  0.5s
+ ✔ Container pg-mini-pg1-1    Started                                                                                                  0.8s
+[+] Running 7/7
+ ✔ Container pg-mini-etcd1-1    Running                                                                                                0.0s
+ ✔ Container pg-mini-etcd3-1    Running                                                                                                0.0s
+ ✔ Container pg-mini-etcd2-1    Running                                                                                                0.0s
+[+] Running 7/7-mini-pg3-1      Running
+ ✔ Container pg-mini-etcd1-1    Running                                                                                                0.0s -pg2-1      Running
+ ✔ Container pg-mini-etcd3-1    Running                                                                                                0.0s -pg1-1      Running
+ ✔ Container pg-mini-etcd2-1    Running                                                                                                0.0s -haproxy-1  Running
+[+] Running 4/7-mini-pg3-1      Running
+ - Container pg-mini-etcd1-1    Waiting                                                                                                0.3s -pg2-1      Running
+ - Container pg-mini-etcd3-1    Waiting                                                                                                0.3s -pg1-1      Running
+ - Container pg-mini-etcd2-1    Waiting                                                                                                0.3s -haproxy-1  Running
+[+] Running 4/7-mini-pg3-1      Running
+ - Container pg-mini-etcd1-1    Waiting                                                                                                0.4s -pg2-1      Running
+ - Container pg-mini-etcd3-1    Waiting                                                                                                0.4s -pg1-1      Running
+ - Container pg-mini-etcd2-1    Waiting                                                                                                0.4s -haproxy-1  Running
+[+] Running 4/7-mini-pg3-1      Running
+ - Container pg-mini-etcd1-1    Waiting                                                                                                0.5s -pg2-1      Running
+ - Container pg-mini-etcd3-1    Waiting                                                                                                0.5s -pg1-1      Running
+ - Container pg-mini-etcd2-1    Waiting                                                                                                0.5s -haproxy-1  Running
+[+] Running 4/7-mini-pg3-1      Running
+ - Container pg-mini-etcd1-1    Waiting                                                                                                0.6s -pg2-1      Running
+ - Container pg-mini-etcd3-1    Waiting                                                                                                0.6s -pg1-1      Running
+ - Container pg-mini-etcd2-1    Waiting                                                                                                0.6s -haproxy-1  Running
+[+] Running 4/7-mini-pg3-1      Running
+ - Container pg-mini-etcd1-1    Waiting                                                                                                0.7s -pg2-1      Running
+ - Container pg-mini-etcd3-1    Waiting                                                                                                0.7s -pg1-1      Running
+ - Container pg-mini-etcd2-1    Waiting                                                                                                0.7s -haproxy-1  Running
+[+] Running 4/7-mini-pg3-1      Running
+ - Container pg-mini-etcd1-1    Waiting                                                                                                0.8s -pg2-1      Running
+ - Container pg-mini-etcd3-1    Waiting                                                                                                0.8s -pg1-1      Running
+ - Container pg-mini-etcd2-1    Waiting                                                                                                0.8s -haproxy-1  Running
+[+] Running 4/7-mini-pg3-1      Running
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Running
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Running
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 4/7-mini-pg3-1      Waiting
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Waiting
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 4/7-mini-pg3-1      Waiting
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Waiting
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 4/7-mini-pg3-1      Waiting
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Waiting
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 4/7-mini-pg3-1      Waiting
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Waiting
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Waiting
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Waiting
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 6/7-mini-pg3-1      Healthy
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                0.8s -pg2-1      Healthy
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                0.8s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                0.8s -haproxy-1  Running
+[+] Running 0/7-mini-pg3-1      Healthy
+ - Container pg-mini-etcd1-1    Waiting                                                                                                3.9s -pg2-1      Healthy
+ - Container pg-mini-etcd3-1    Waiting                                                                                                3.9s -pg1-1      Waiting
+ - Container pg-mini-etcd2-1    Waiting                                                                                                3.9s -haproxy-1  Running
+[+] Running 0/7-mini-pg3-1      Waiting
+ - Container pg-mini-etcd1-1    Waiting                                                                                                4.0s -pg2-1      Waiting
+ - Container pg-mini-etcd3-1    Waiting                                                                                                4.0s -pg1-1      Waiting
+ - Container pg-mini-etcd2-1    Waiting                                                                                                4.0s -haproxy-1  Waiting
+[+] Running 0/7-mini-pg3-1      Waiting
+ - Container pg-mini-etcd1-1    Waiting                                                                                                4.1s -pg2-1      Waiting
+ - Container pg-mini-etcd3-1    Waiting                                                                                                4.1s -pg1-1      Waiting
+ - Container pg-mini-etcd2-1    Waiting                                                                                                4.1s -haproxy-1  Waiting
+[+] Running 0/7-mini-pg3-1      Waiting
+ - Container pg-mini-etcd1-1    Waiting                                                                                                4.2s -pg2-1      Waiting
+ - Container pg-mini-etcd3-1    Waiting                                                                                                4.2s -pg1-1      Waiting
+ - Container pg-mini-etcd2-1    Waiting                                                                                                4.2s -haproxy-1  Waiting
+[+] Running 0/7-mini-pg3-1      Waiting
+ - Container pg-mini-etcd1-1    Waiting                                                                                                4.3s -pg2-1      Waiting
+ - Container pg-mini-etcd3-1    Waiting                                                                                                4.3s -pg1-1      Waiting
+ - Container pg-mini-etcd2-1    Waiting                                                                                                4.3s -haproxy-1  Waiting
+[+] Running 0/7-mini-pg3-1      Waiting
+ - Container pg-mini-etcd1-1    Waiting                                                                                                4.4s -pg2-1      Waiting
+ - Container pg-mini-etcd3-1    Waiting                                                                                                4.4s -pg1-1      Waiting
+ - Container pg-mini-etcd2-1    Waiting                                                                                                4.4s -haproxy-1  Waiting
+[+] Running 7/7-mini-pg3-1      Waiting
+ ✔ Container pg-mini-etcd1-1    Healthy                                                                                                4.4s -pg2-1      Waiting
+ ✔ Container pg-mini-etcd3-1    Healthy                                                                                                4.4s -pg1-1      Waiting
+ ✔ Container pg-mini-etcd2-1    Healthy                                                                                                4.4s -haproxy-1  Waiting
+ ✔ Container pg-mini-pg3-1      Healthy                                                                                                4.4s
+ ✔ Container pg-mini-pg2-1      Healthy                                                                                                4.4s
+ ✔ Container pg-mini-pg1-1      Healthy                                                                                                4.4s
+ ✔ Container pg-mini-haproxy-1  Healthy                                                                                                4.4s
++ Cluster: pg-mini (7712895806467031072) --+-------------+-----+------------+-----+
+| Member | Host | Role    | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Replica | streaming |  9 |   0/60116A0 |   0 |  0/60116A0 |   0 |
+| pg2    | pg2  | Replica | streaming |  9 |   0/60116A0 |   0 |  0/60116A0 |   0 |
+| pg3    | pg3  | Leader  | running   |  9 |             |     |            |     |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+PS D:\Savis\postgres\lab-mini>
