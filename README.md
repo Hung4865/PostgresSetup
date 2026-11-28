@@ -90,7 +90,7 @@ HAProxy. Kết quả `172.26.0.7|f` nghĩa là backend xử lý truy vấn có �
 
 ![Các dịch vụ healthy, replica streaming và dữ liệu sau bài failover](docs/images/terminal-03-after-failover.png)
 
-Ảnh lúc **17:29** cho thấy cả 7 container đã `healthy`. `pg3` là Leader,
+ 7 container đã `healthy`. `pg3` là Leader,
 `pg1` và `pg2` là Replica streaming trên **timeline 9**, lag 0 tại thời điểm
 kiểm tra. Truy vấn tiếp theo qua HAProxy vẫn trả về `f` và đọc được dòng
 `1|Du lieu truoc failover` đã tạo trước bài thử.
