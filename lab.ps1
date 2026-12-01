@@ -39,7 +39,18 @@ function Get-LabClient {
 
 function Invoke-Sql {
     param([string]$Client, [string]$Sql, [string]$HostName = 'haproxy')
-    Invoke-Compose exec -T $Client sh -c 'export PGPASSWORD="$PATRONI_SUPERUSER_PASSWORD" PGCONNECT_TIMEOUT=5 PGOPTIONS="-c statement_timeout=5000"; exec psql -h "$1" -p 5432 -U postgres -d postgres -v ON_ERROR_STOP=1 -At -c "$2"' sh $HostName $Sql
+    # Windows PowerShell 5.1 strips embedded double quotes from native arguments.
+    # Send SQL over UTF-8 stdin, then construct psql's argv inside the container.
+    # The Python code deliberately uses only single-quoted string literals.
+    $previousOutputEncoding = $global:OutputEncoding
+    $global:OutputEncoding = New-Object System.Text.UTF8Encoding $false
+    $runner = "import os,sys; os.environ['PGPASSWORD']=os.environ['PATRONI_SUPERUSER_PASSWORD']; os.environ['PGCONNECT_TIMEOUT']='5'; os.environ['PGOPTIONS']='-c statement_timeout=5000'; os.execvp('psql', ['psql','-h',sys.argv[1],'-p','5432','-U','postgres','-d','postgres','-v','ON_ERROR_STOP=1','-At','-c',sys.stdin.read()])"
+    try {
+        $Sql | & docker compose exec -T $Client python3 -c $runner $HostName
+        if ($LASTEXITCODE -ne 0) { throw "SQL execution failed (exit $LASTEXITCODE)." }
+    } finally {
+        $global:OutputEncoding = $previousOutputEncoding
+    }
 }
 
 Initialize-Lab
