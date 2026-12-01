@@ -89,7 +89,9 @@ switch ($Action) {
         Assert-Engine
         $client = Get-LabClient
         $json = Invoke-Compose exec -T $client patronictl -c /etc/patroni/patroni.yml list -f json
-        $members = @(($json -join "`n") | ConvertFrom-Json)
+        # PowerShell 5.1 emits a JSON array as one pipeline item; enumerate it
+        # explicitly so Count and filtering match PowerShell 7 behavior.
+        $members = @(($json -join "`n") | ConvertFrom-Json | ForEach-Object { $_ })
         $leaders = @($members | Where-Object { $_.Role -eq 'Leader' })
         if ($members.Count -ne 3 -or $leaders.Count -ne 1) {
             throw 'Expected a healthy cluster with 3 members and 1 leader.'
